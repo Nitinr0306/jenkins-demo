@@ -8,7 +8,7 @@ pipeline{
      }
      stage('Test'){
        steps{
-         sh 'grep -q INT378 build.html'
+         sh 'grep -q Website build.html'
        }
      }
      stage('Deploy'){
