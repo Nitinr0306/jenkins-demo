@@ -13,7 +13,7 @@ pipeline{
      }
      stage('Deploy'){
        steps{
-         bat 'copy /Y build.html C:\\JenkinsLab\\site\\index.html'
+         bat 'copy /Y build.html C:\\Jenkins\\site\\index.html'
        }
      }
    }
