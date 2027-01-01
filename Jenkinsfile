@@ -3,17 +3,17 @@ pipeline{
    stages{
      stage('Build'){
         steps{
-            sh 'sed "s/BUILD_NO/$BUILD_NUMBER/g" index.html>build.html'
+            bat 'copy /Y index.html build.html'
         }
      }
      stage('Test'){
        steps{
-         sh 'grep -q Website build.html'
+         bat 'findstr /C:"<h1>" build.html'
        }
      }
      stage('Deploy'){
        steps{
-         sh 'cp build.html /deploy/index.html'
+         bat 'copy /Y build.html C:\\JenkinsLab\\site\\index.html'
        }
      }
    }
